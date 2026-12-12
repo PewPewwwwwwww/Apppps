@@ -26,9 +26,13 @@ return (
         <TextInput style={styles.input} placeholder='Enter Your Password' placeholderTextColor={'#6c7086'} value={password} onChangeText={setPassword} secureTextEntry={true}/>
 
 
-        <Pressable onPress={() => console.log('Tapped')} style={({ pressed }) => [ styles.button, pressed && styles.button, ]}>
+        {/* <Pressable onPress={() => console.log('Tapped')} style={({ pressed }) => [ styles.button, pressed && styles.button, ]}>
 
             <Text style={styles.buttonText}>log In</Text>
+        </Pressable> */}
+
+        <Pressable style={styles.button} onPress={handleLogin}>
+            <Text style={styles.buttonText}>Log In</Text>
         </Pressable>
     </KeyboardAvoidingView>
 );
