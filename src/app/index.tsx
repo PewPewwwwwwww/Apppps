@@ -1,83 +1,51 @@
-import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+export default function HomeScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Welcome!</Text>
 
+      <Pressable style={styles.button} onPress={() => router.push('/grade')}>
+        <Text style={styles.buttonText}>Go to graden</Text>
+      </Pressable>
 
-export default function LoginScreen() {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+      <Pressable style={styles.button} onPress={() => router.push('/login')}>
+        <Text style={styles.buttonText}>Go to Login</Text>
+      </Pressable>
 
-    const handleLogin = () => {
-        if(email === '' || password === '') {
-            Alert.alert('Missing Info ', 'Please enter Your Password.');
-            return;  
-    }
-
-    Alert.alert('Welcome', `Logged in as ${email}`);
-}
-
-return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-
-        <Text style={styles.title}>Sign In</Text>
-
-        <TextInput style={styles.input} placeholder='Enter Your Email' placeholderTextColor={'#6c7086'} value={email} onChangeText={setEmail} keyboardType='email-address' autoCapitalize='none'/>
-
-        <TextInput style={styles.input} placeholder='Enter Your Password' placeholderTextColor={'#6c7086'} value={password} onChangeText={setPassword} secureTextEntry={true}/>
-
-
-        {/* <Pressable onPress={() => console.log('Tapped')} style={({ pressed }) => [ styles.button, pressed && styles.button, ]}>
-
-            <Text style={styles.buttonText}>log In</Text>
-        </Pressable> */}
-
-        <Pressable style={styles.button} onPress={handleLogin}>
-            <Text style={styles.buttonText}>Log In</Text>
-        </Pressable>
-    </KeyboardAvoidingView>
-);
-
+      <Pressable style={styles.button} onPress={() => router.push('/practice')}>
+        <Text style={styles.buttonText}>Go to Practice</Text>
+      </Pressable>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    container: {
+  container: {
     flex: 1,
     backgroundColor: '#1e1e2e',
+    alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    gap: 20,
   },
   title: {
     fontSize: 28,
     fontWeight: 'bold',
     color: '#ffffff',
-    marginBottom: 24,
-    textAlign: 'center',
-  },
-  input: {
-    backgroundColor: '#313244',
-    color: '#ffffff',
-    padding: 14,
-    borderRadius: 10,
-    fontSize: 16,
-    marginBottom: 16,
   },
   button: {
     backgroundColor: '#89b4fa',
-    padding: 15,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
     borderRadius: 10,
-    alignItems: 'center',
-    marginTop: 8,
   },
   buttonText: {
     color: '#11111b',
     fontSize: 16,
     fontWeight: 'bold',
   },
-})
-
-
-
-
+});
 
 // import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 // import { Link, router } from 'expo-router';
